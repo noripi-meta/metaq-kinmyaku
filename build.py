@@ -314,8 +314,9 @@ function lockHtml(){
       '<span>お金の受け取り方</span>' +
       '<span class="bonus">シェア画像が「金脈鑑定書」に変わります</span></div>' +
     '<p class="of-no"><b>2</b>願望実現セミナーの<br>アーカイブが見られます</p>' +
-    '<img class="of-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
-      'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
+    '<img class="of-img" src="seminar.jpg" width="1400" height="788" loading="lazy" ' +
+      'alt="目標設定が苦手な人のための願望実現セミナー。目標を立てなくてもいい。' +
+      'やりたいことがぼんやりしている、続かない三日坊主、もっとラクに叶えたい、という方へ">' +
     '<p class="lg-sec">すでに登録している方</p>' +
     '<div class="lg">' +
       '<input id="lgMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス">' +
@@ -368,8 +369,9 @@ function extraHtml(un){
    「登録して」は出さない（もう登録ずみなので） */
 function semHtml(){
   return '<div class="sem">' +
-  '<img class="sem-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
-    'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
+  '<img class="sem-img" src="seminar.jpg" width="1400" height="788" loading="lazy" ' +
+    'alt="目標設定が苦手な人のための願望実現セミナー。目標を立てなくてもいい。' +
+    'やりたいことがぼんやりしている、続かない三日坊主、もっとラクに叶えたい、という方へ">' +
   '<div class="sem-in">' +
   '<p class="sem-end">メルマガ読者さま特典 💌</p>' +
   '<p class="sem-arc">アーカイブを<br>見ていただけます 🎥</p>' +
