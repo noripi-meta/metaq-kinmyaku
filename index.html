@@ -123,6 +123,13 @@ ul li::before{content:"";position:absolute;left:5px;top:17px;width:8px;height:8p
 .lock-l span::before{content:"🔒 ";font-weight:400}
 .lock-l span.bonus{background:rgba(255,255,255,.52);font-size:14px;font-weight:700;color:#9A8392}
 .lock-l span.bonus::before{content:"✨ "}
+/* 特典①②の見出し。もらえるものが2つある、と一目で分かるようにしている */
+.of-no{display:flex;align-items:center;gap:10px;margin:22px 0 11px;text-align:left;
+  font-size:15.5px;font-weight:900;line-height:1.5;color:#B07A3C}
+.of-no b{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  color:#fff;font-size:14px;background:linear-gradient(135deg,#E0A64C,#DB7FA4)}
+/* 特典2のバナー。金のカードの中に置くので、角を丸めて枠に収める */
+.of-img{display:block;width:100%;height:auto;border-radius:16px;border:2px solid #E8BE86}
 /* 「まだの方」「登録済みの方」の仕切り */
 .lg-sec{display:flex;align-items:center;gap:11px;margin:24px 0 13px;
   font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#A98A62}
@@ -153,7 +160,8 @@ ul li::before{content:"";position:absolute;left:5px;top:17px;width:8px;height:8p
 /* セミナーは終わったので、見出しは「アーカイブが見られる」のほうを主役にしている。
    終わった知らせは小さく、アーカイブは大きく */
 .sem-end{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#8B7FA3}
-.sem-arc{margin:0 0 20px;font-size:26px;line-height:1.5;font-weight:900;color:#5B3FA8}
+.sem-arc{margin:0 0 14px;font-size:26px;line-height:1.5;font-weight:900;color:#5B3FA8}
+.sem-note2{margin:0;font-size:13px;line-height:1.95;color:#7A6E92}
 .sem-hot{display:grid;gap:6px;margin:0 0 20px}
 /* 急ぎの2行だけ、紫の中でピンクにして目立たせる */
 .sem-hot span{background:#FFF1F6;border:1px dashed #EE9BB8;border-radius:13px;padding:9px 12px;
@@ -392,15 +400,20 @@ function seasonOf(un){
   for (var i = 0; i < D.seasons.length; i++) if (D.seasons[i].uns.indexOf(un) >= 0) return i;
   return -1;
 }
+/* 詳しい版もセミナーのアーカイブも、どちらもメルマガ登録でもらえるもの。
+   別々のカードに分かれていると2つあることが伝わらないので、1枚にまとめている */
 function lockHtml(){
   return '<div class="lock">' +
     '<p class="lock-k">ここから先は メルマガ読者さま限定 🔑</p>' +
-    '<p class="lock-t">もっと詳しく見たい方へ</p>' +
-    '<p class="lock-s">鍵のかかっている3つが、そのまま開きます ✨</p>' +
+    '<p class="lock-t">メルマガに登録すると<br>2つ、受け取れます</p>' +
+    '<p class="lock-s">登録は無料です ✨</p>' +
+    '<p class="of-no"><b>1</b>診断結果が、詳しくなります</p>' +
     '<div class="lock-l"><span>あなたの武器</span><span>稼ぐ時の勝ちパターン</span>' +
       '<span>お金の受け取り方</span>' +
-      '<span class="bonus">シェア画像が「金脈鑑定書」に変わります</span>' +
-      '<span class="bonus">願望実現セミナーのアーカイブが見られます</span></div>' +
+      '<span class="bonus">シェア画像が「金脈鑑定書」に変わります</span></div>' +
+    '<p class="of-no"><b>2</b>願望実現セミナーの<br>アーカイブが見られます</p>' +
+    '<img class="of-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
+      'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
     '<p class="lg-sec">すでに登録している方</p>' +
     '<div class="lg">' +
       '<input id="lgMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス">' +
@@ -410,9 +423,9 @@ function lockHtml(){
     '<p class="lock-note">メルマガを受け取っているアドレスを入れてください。<br>' +
     '一度入れれば、次からはそのまま開きます 😊</p>' +
     '<p class="lg-sec">メルマガがまだの方</p>' +
-    '<a class="lock-cta" href="'+MAG_URL+'" target="_blank" rel="noopener">無料で登録して、続きを見る 💌</a>' +
-    '<p class="lock-note">のりぴのメルマガ「宇宙×IQ 引き寄せロジック」に登録すると、<br>' +
-    'そのあとすぐ、この先が開きます。登録は無料です。</p>' +
+    '<a class="lock-cta" href="'+MAG_URL+'" target="_blank" rel="noopener">無料で登録して、2つとも受け取る 💌</a>' +
+    '<p class="lock-note">のりぴのメルマガ「宇宙×IQ 引き寄せロジック」に登録すると、' +
+    'そのあとすぐ、この先が開きます。アーカイブのご案内も、メルマガでお届けします。登録は無料です。</p>' +
     '</div>';
 }
 function seasonHtml(un){
@@ -449,21 +462,17 @@ function extraHtml(un){
    バナーは同じセミナーの絵なのでそのまま使う。
    すでにメルマガ読者の人には申し込みボタンを出さない（もう登録ずみなので）ため、
    文字列ではなく関数にして UNLOCKED で出し分けている */
+/* すでに読者の人むけ。詳しい版はもう開いているので、アーカイブだけを知らせる。
+   「登録して」は出さない（もう登録ずみなので） */
 function semHtml(){
   return '<div class="sem">' +
   '<img class="sem-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
     'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
   '<div class="sem-in">' +
-  '<p class="sem-end">このセミナーは終わりました</p>' +
+  '<p class="sem-end">メルマガ読者さま特典 💌</p>' +
   '<p class="sem-arc">アーカイブを<br>見ていただけます 🎥</p>' +
-  '<div class="sem-hot">' +
-    '<span>のりぴのメルマガ読者さま限定です 💌</span>' +
-    '<span>アーカイブは、メルマガでご案内します 📺</span>' +
-  '</div>' +
-  (UNLOCKED
-    ? '<p class="sem-note">アーカイブのご案内は、のりぴのメルマガでお届けします 😊</p>'
-    : '<a class="sem-btn" href="'+MAG_URL+'" target="_blank" rel="noopener">無料で登録して、アーカイブを見る 🎥</a>' +
-      '<p class="sem-note">※ のりぴのメルマガ「宇宙×IQ 引き寄せロジック」に登録すると、アーカイブのご案内が届きます。登録は無料です。逆算設計型が50%以上の方もご覧いただけます。ご家族や従業員の方のために学びたい方も歓迎です 🙌</p>') +
+  '<p class="sem-note2">このセミナーは12月4日に終わりました。<br>' +
+  'アーカイブのご案内は、のりぴのメルマガでお届けします 😊</p>' +
   '</div></div>';
 }
 var SEP = '<div class="sep"></div>';
@@ -783,8 +792,9 @@ function render(r){
   }
   h += '<div class="share"><div class="share-wrap" id="shareWrap">' +
        '<p class="share-load">シェア用の画像を作っています…</p></div></div>';
-  if (!UNLOCKED) h += lockHtml();
-  h += semHtml();
+  /* まだの人には、2つの特典をまとめた1枚だけ。
+     もう読者の人には、アーカイブの知らせだけ */
+  h += UNLOCKED ? semHtml() : lockHtml();
   h += '<button class="again" id="again">もう一度診断する</button>';
   return h;
 }
