@@ -399,7 +399,8 @@ function lockHtml(){
     '<p class="lock-s">鍵のかかっている3つが、そのまま開きます ✨</p>' +
     '<div class="lock-l"><span>あなたの武器</span><span>稼ぐ時の勝ちパターン</span>' +
       '<span>お金の受け取り方</span>' +
-      '<span class="bonus">シェア画像が「金脈鑑定書」に変わります</span></div>' +
+      '<span class="bonus">シェア画像が「金脈鑑定書」に変わります</span>' +
+      '<span class="bonus">願望実現セミナーのアーカイブが見られます</span></div>' +
     '<p class="lg-sec">すでに登録している方</p>' +
     '<div class="lg">' +
       '<input id="lgMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス">' +
@@ -444,24 +445,31 @@ function extraHtml(un){
     '<div class="ex step"><b>今日からの一歩</b><span>'+esc(e[1])+'</span></div></div>';
 }
 
-/* 日付・時間・タイトル・参加費無料はバナーの中に書いてあるので、文字では繰り返さない */
-var SEMINAR = '<div class="sem">' +
+/* 2026-12-04のセミナーは終了。これからはアーカイブの案内として出している。
+   バナーは同じセミナーの絵なのでそのまま使う。
+   すでにメルマガ読者の人には申し込みボタンを出さない（もう登録ずみなので）ため、
+   文字列ではなく関数にして UNLOCKED で出し分けている */
+function semHtml(){
+  return '<div class="sem">' +
   '<img class="sem-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
     'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
   '<div class="sem-in">' +
-  '<p class="sem-b">臨機応変型が50%以上の方に向けた<br>90分のオンラインセミナーです 💝</p>' +
+  '<p class="sem-b">このセミナーは終わりました<br>アーカイブを見ていただけます 🎥</p>' +
   '<div class="sem-pts">' +
     '<span class="sem-pt">ゲストは田中克成さん 🎤</span>' +
-    '<span class="sem-pt">ZOOMだからスマホでも参加できます 📱</span>' +
-    '<span class="sem-pt">顔出しorアバター参加で無料 😊</span>' +
+    '<span class="sem-pt">90分のオンラインセミナーです 📱</span>' +
+    '<span class="sem-pt">臨機応変型の方に向けた内容です 😊</span>' +
   '</div>' +
   '<div class="sem-hot">' +
-    '<span>先着30名・埋まり次第しめきりです ⏳</span>' +
-    '<span>アーカイブはなし、当日のライブだけです 📼</span>' +
+    '<span>のりぴのメルマガ読者さま限定です 💌</span>' +
+    '<span>アーカイブは、メルマガでご案内します 📺</span>' +
   '</div>' +
-  '<a class="sem-btn" href="https://www.reservestock.jp/randing_pages/show_entry_form/1204008" target="_blank" rel="noopener">無料で申し込む 🎉</a>' +
-  '<p class="sem-note">※ 逆算設計型が50%以上の方もご参加いただけます。ご家族や従業員の方のために学びたい方も歓迎です。内容は臨機応変型の方に向けたものになります 🙌</p>' +
+  (UNLOCKED
+    ? '<p class="sem-note">アーカイブのご案内は、のりぴのメルマガでお届けします 😊</p>'
+    : '<a class="sem-btn" href="'+MAG_URL+'" target="_blank" rel="noopener">無料で登録して、アーカイブを見る 🎥</a>' +
+      '<p class="sem-note">※ のりぴのメルマガ「宇宙×IQ 引き寄せロジック」に登録すると、アーカイブのご案内が届きます。登録は無料です。逆算設計型が50%以上の方もご覧いただけます。ご家族や従業員の方のために学びたい方も歓迎です 🙌</p>') +
   '</div></div>';
+}
 var SEP = '<div class="sep"></div>';
 /* ── シェア用シート（1024x1536のカードを描く） ── */
 var MIN = '"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif';
@@ -780,7 +788,7 @@ function render(r){
   h += '<div class="share"><div class="share-wrap" id="shareWrap">' +
        '<p class="share-load">シェア用の画像を作っています…</p></div></div>';
   if (!UNLOCKED) h += lockHtml();
-  h += SEMINAR;
+  h += semHtml();
   h += '<button class="again" id="again">もう一度診断する</button>';
   return h;
 }
