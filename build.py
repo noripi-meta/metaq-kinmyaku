@@ -166,10 +166,10 @@ ul li::before{content:"";position:absolute;left:5px;top:17px;width:8px;height:8p
 /* width/height を書いておくと、読み込み中に下の文字がガタッと動かない */
 .sem-img{display:block;width:100%;height:auto;border-bottom:2.5px solid #B9A2E6}
 .sem-in{padding:24px 22px 26px}
-.sem-b{margin:0 0 17px;font-size:14.5px;line-height:1.95;font-weight:700;color:#574A70}
-.sem-pts{display:grid;gap:7px;margin:0 0 15px}
-.sem-pt{background:rgba(255,255,255,.82);border-radius:13px;padding:9px 12px;font-size:13.5px;
-  line-height:1.7;color:#5E5272}
+/* セミナーは終わったので、見出しは「アーカイブが見られる」のほうを主役にしている。
+   終わった知らせは小さく、アーカイブは大きく */
+.sem-end{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#8B7FA3}
+.sem-arc{margin:0 0 20px;font-size:26px;line-height:1.5;font-weight:900;color:#5B3FA8}
 .sem-hot{display:grid;gap:6px;margin:0 0 20px}
 /* 急ぎの2行だけ、紫の中でピンクにして目立たせる */
 .sem-hot span{background:#FFF1F6;border:1px dashed #EE9BB8;border-radius:13px;padding:9px 12px;
@@ -356,12 +356,8 @@ function semHtml(){
   '<img class="sem-img" src="seminar.jpg" width="1000" height="563" loading="lazy" ' +
     'alt="目標設定が苦手な人のための願望実現セミナー。オンライン開催、12月4日（金）21:00〜22:30、参加費無料">' +
   '<div class="sem-in">' +
-  '<p class="sem-b">このセミナーは終わりました<br>アーカイブを見ていただけます 🎥</p>' +
-  '<div class="sem-pts">' +
-    '<span class="sem-pt">ゲストは田中克成さん 🎤</span>' +
-    '<span class="sem-pt">90分のオンラインセミナーです 📱</span>' +
-    '<span class="sem-pt">臨機応変型の方に向けた内容です 😊</span>' +
-  '</div>' +
+  '<p class="sem-end">このセミナーは終わりました</p>' +
+  '<p class="sem-arc">アーカイブを<br>見ていただけます 🎥</p>' +
   '<div class="sem-hot">' +
     '<span>のりぴのメルマガ読者さま限定です 💌</span>' +
     '<span>アーカイブは、メルマガでご案内します 📺</span>' +
